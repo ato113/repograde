@@ -1,0 +1,37 @@
+{
+  "name": "repograde",
+  "version": "1.0.0",
+  "description": "Grade a repository on its first impression: README, license, CI, tests and more.",
+  "type": "module",
+  "bin": {
+    "repograde": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "repository",
+    "readme",
+    "quality",
+    "linter",
+    "cli",
+    "github",
+    "open-source"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
