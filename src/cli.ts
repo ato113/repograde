@@ -1,5 +1,7 @@
 #!/usr/bin/env node
+import { realpathSync } from "node:fs";
 import process from "node:process";
+import { pathToFileURL } from "node:url";
 
 import { analyze } from "./analyze.js";
 import { diskFS } from "./diskfs.js";
@@ -62,6 +64,18 @@ export function run(argv: string[]): number {
 }
 
 // Run when invoked directly (not when imported by tests).
-if (import.meta.url === `file://${process.argv[1]}`) {
+function isDirectEntry(entry: string | undefined): boolean {
+  if (!entry) return false;
+  if (import.meta.url === pathToFileURL(entry).href) return true;
+  try {
+    // npm links the installed executable; Node usually resolves its module URL.
+    return import.meta.url === pathToFileURL(realpathSync(entry)).href;
+  } catch {
+    // An importing process may not have a filesystem entry point (e.g. stdin).
+    return false;
+  }
+}
+
+if (isDirectEntry(process.argv[1])) {
   process.exit(run(process.argv.slice(2)));
 }
